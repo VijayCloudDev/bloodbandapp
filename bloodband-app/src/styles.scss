@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    min-height: 100vh;
+    /* Common background for all pages */
+    background: linear-gradient(135deg, #fff 60%, #e53935 100%) !important;
+}
+
+/* Optional: ensure app root fills viewport for flex centering */
+app-root,
+.app-root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}

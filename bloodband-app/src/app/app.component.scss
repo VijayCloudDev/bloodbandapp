@@ -1,0 +1,52 @@
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #dc143c 0%, #b8102f 25%, #a0102a 50%, #8b0e24 75%, #dc143c 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+
+    // Subtle pattern overlay for texture
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+            radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+            radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 3px, transparent 3px);
+        background-size: 120px 120px, 180px 180px, 240px 240px;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    // Clean geometric pattern
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+            linear-gradient(45deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(-45deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 60px 60px, 60px 60px;
+        background-position: 0 0, 30px 30px;
+        pointer-events: none;
+        z-index: 2;
+    }
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    z-index: 10;
+}
+
+// Clean and professional styling - no animations needed

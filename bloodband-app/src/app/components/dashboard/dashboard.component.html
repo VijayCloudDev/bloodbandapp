@@ -1,0 +1,191 @@
+<div class="dashboard-layout">
+    <app-banner [showMenu]="showMenu" (menuToggle)="onMenuToggle()"></app-banner>
+    <div class="dashboard-main">
+        <app-side-menu [showMenu]="showMenu"></app-side-menu>
+        <div class="dashboard-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <h1>Welcome back, {{ userEmail.split('@')[0] }}!</h1>
+                <p>Here's what's happening with your blood bank today.</p>
+            </div>
+            <app-breadcrumb [items]="breadcrumbs"></app-breadcrumb>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <mat-card class="stat-card" *ngFor="let stat of stats">
+                    <mat-card-content>
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <h3>{{ stat.value }}</h3>
+                                <p>{{ stat.title }}</p>
+                            </div>
+                            <div class="stat-icon" [style.background-color]="stat.color">
+                                <mat-icon>{{ stat.icon }}</mat-icon>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+
+            <!-- Top 5 Lists Section -->
+            <div class="top-lists-row">
+                <mat-card class="top-list-card">
+                    <mat-card-header class="card-list-header">
+                        <mat-card-title>
+                            <mat-icon>event</mat-icon>
+                            Upcoming Donation
+                        </mat-card-title>
+                        <button mat-stroked-button color="primary" class="see-all-btn">See all</button>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="top-list-card-content">
+                            <div class="card-list">
+                                <div class="card-list-item" *ngFor="let item of upcomingDonations">
+                                    <div class="card-list-left">
+                                        <div class="blood-group-circle">{{ item.bloodGroup }}</div>
+                                    </div>
+                                    <div class="card-list-info">
+                                        <div class="patient-name">{{ item.patientName }}</div>
+                                        <div class="patient-date">{{ item.date }}</div>
+                                        <div class="units-remaining">Units Remaining: {{ item.units }}</div>
+                                    </div>
+                                    <div class="card-list-action">
+                                        <button mat-raised-button color="primary" class="details-btn">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+                <mat-card class="top-list-card">
+                    <mat-card-header class="card-list-header">
+                        <mat-card-title>
+                            <mat-icon>event</mat-icon>
+                            Upcoming Requests
+                        </mat-card-title>
+                        <button mat-stroked-button color="primary" class="see-all-btn">See all</button>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="card-list">
+                            <div class="card-list-item" *ngFor="let item of upcomingRequests">
+                                <div class="card-list-left">
+                                    <div class="blood-group-circle">{{ item.bloodGroup }}</div>
+                                </div>
+                                <div class="card-list-info">
+                                    <div class="patient-name">{{ item.patientName }}</div>
+                                    <div class="patient-date">{{ item.date }}</div>
+                                    <div class="units-remaining">Units Remaining: {{ item.units }}</div>
+                                </div>
+                                <div class="card-list-action">
+                                    <button mat-raised-button color="accent" class="details-btn">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+                <mat-card class="top-list-card">
+                    <mat-card-header class="card-list-header">
+                        <mat-card-title>
+                            <mat-icon>person</mat-icon>
+                            Patients Request
+                        </mat-card-title>
+                        <button mat-stroked-button color="primary" class="see-all-btn">See all</button>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="card-list">
+                            <div class="card-list-item" *ngFor="let item of patientsRequests">
+                                <div class="card-list-left">
+                                    <div class="blood-group-circle">{{ item.bloodGroup }}</div>
+                                </div>
+                                <div class="card-list-info">
+                                    <div class="patient-name">{{ item.patientName }}</div>
+                                    <div class="patient-date">{{ item.date }}</div>
+                                    <div class="units-remaining">Units Remaining: {{ item.units }}</div>
+                                </div>
+                                <div class="card-list-action">
+                                    <button mat-raised-button class="details-btn">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="section-divider">
+                <hr />
+            </div>
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Recent Activities -->
+                <mat-card class="activity-card">
+                    <mat-card-header>
+                        <mat-card-title>
+                            <mat-icon>history</mat-icon>
+                            Recent Activities
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="activity-list">
+                            <div class="activity-item" *ngFor="let activity of recentActivities">
+                                <div class="activity-icon">
+                                    <mat-icon>{{ activity.icon }}</mat-icon>
+                                </div>
+                                <div class="activity-details">
+                                    <p class="activity-action">{{ activity.action }}</p>
+                                    <p class="activity-time">{{ activity.time }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+                <!-- Quick Actions -->
+                <mat-card class="quick-actions-card">
+                    <mat-card-header>
+                        <mat-card-title>
+                            <mat-icon>flash_on</mat-icon>
+                            Quick Actions
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="quick-actions-grid">
+                            <button mat-raised-button color="primary" class="action-btn">
+                                <mat-icon>person_add</mat-icon>
+                                Add Donor
+                            </button>
+                            <button mat-raised-button color="accent" class="action-btn">
+                                <mat-icon>add_circle</mat-icon>
+                                Find Org
+                            </button>
+                            <button mat-raised-button class="action-btn">
+                                <mat-icon>assignment</mat-icon>
+                                New Request
+                            </button>
+                            <button mat-raised-button class="action-btn">
+                                <mat-icon>inventory</mat-icon>
+                                Blood Banks
+                            </button>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+
+            <!-- Blood Type Distribution -->
+            <mat-card class="distribution-card">
+                <mat-card-header>
+                    <mat-card-title>
+                        <mat-icon>pie_chart</mat-icon>
+                        Blood Type Distribution
+                    </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="blood-types-grid">
+                        <div class="blood-type-item" *ngFor="let item of bloodTypeCounts">
+                            <div class="blood-type-label">{{ item.type }}</div>
+                            <div class="blood-type-count">{{ item.count }} units</div>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

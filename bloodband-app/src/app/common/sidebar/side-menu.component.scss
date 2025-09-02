@@ -1,0 +1,125 @@
+.menu-items button.selected {
+    background: #fff !important;
+    color: #d32f2f !important;
+}
+
+.menu-items button.selected mat-icon,
+.menu-items mat-icon.selected-icon {
+    color: #d32f2f !important;
+}
+
+@media (max-width: 900px) {
+    .menu-items button.selected {
+        background: #fff !important;
+        color: #d32f2f !important;
+        border-radius: 8px !important;
+    }
+
+    .menu-items button.selected mat-icon,
+    .menu-items mat-icon.selected-icon {
+        color: #d32f2f !important;
+    }
+}
+
+.side-menu {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    transition: width 0.3s ease, min-width 0.3s, max-width 0.3s;
+    background: #d32f2f;
+    color: #fff;
+    height: 100vh;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu.closed {
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+}
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 16px;
+    background: #e53935;
+    color: #fff;
+}
+
+.menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0;
+    flex: 1;
+}
+
+.menu-items button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 16px;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.menu-items button:hover {
+    background: #fff;
+    color: #d32f2f;
+}
+
+.menu-items button:hover mat-icon {
+    color: #d32f2f;
+}
+
+.menu-items mat-icon {
+    font-size: 24px;
+    margin-right: 16px;
+    min-width: 24px;
+    transition: margin 0.3s;
+}
+
+.side-menu.closed .menu-items mat-icon {
+    margin-right: 0;
+}
+
+.side-menu.closed .menu-items .menu-label {
+    display: none;
+}
+
+/* ✅ Responsive Fix */
+@media (max-width: 900px) {
+    .side-menu .menu-items .menu-label {
+        display: none !important;
+    }
+
+    .side-menu .menu-items button {
+        justify-content: flex-start !important;
+        align-items: center !important;
+        padding: 8px 0 !important;
+        min-height: 56px !important;
+        /* Add left padding for slight centering */
+        padding-left: 16px !important;
+    }
+
+    .side-menu .menu-items mat-icon {
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 20px !important;
+        color: #fff !important;
+        margin-left: 8px !important;
+    }
+}

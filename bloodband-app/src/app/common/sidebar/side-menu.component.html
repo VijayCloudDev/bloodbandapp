@@ -1,0 +1,29 @@
+<div class="side-menu" [class.closed]="!showMenu">
+
+    <nav class="menu-items">
+        <button mat-button aria-label="Dashboard" [class.selected]="selectedMenu === 'dashboard'"
+            (click)="selectMenu('dashboard')">
+            <mat-icon [class.selected-icon]="selectedMenu === 'dashboard'">dashboard</mat-icon>
+            <span class="menu-label">Dashboard</span>
+        </button>
+        <button mat-button aria-label="Donors" [class.selected]="selectedMenu === 'donors'"
+            (click)="selectMenu('donors')">
+            <mat-icon [class.selected-icon]="selectedMenu === 'donors'">people</mat-icon>
+            <span class="menu-label">Donors</span>
+        </button>
+        <button mat-button aria-label="Blood Units" [class.selected]="selectedMenu === 'blood'"
+            (click)="selectMenu('blood')">
+            <mat-icon [class.selected-icon]="selectedMenu === 'blood'">local_hospital</mat-icon>
+            <span class="menu-label">Blood Units</span>
+        </button>
+        <button mat-button aria-label="Requests" [class.selected]="selectedMenu === 'requests'"
+            (click)="selectMenu('requests')">
+            <mat-icon [class.selected-icon]="selectedMenu === 'requests'">assignment</mat-icon>
+            <span class="menu-label">Requests</span>
+        </button>
+        <button mat-button aria-label="Stock" [class.selected]="selectedMenu === 'stock'" (click)="selectMenu('stock')">
+            <mat-icon [class.selected-icon]="selectedMenu === 'stock'">inventory</mat-icon>
+            <span class="menu-label">Stock</span>
+        </button>
+    </nav>
+</div>
